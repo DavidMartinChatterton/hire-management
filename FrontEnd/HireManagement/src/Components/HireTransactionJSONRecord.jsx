@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 function HireTransactionJSONRecord({
     hireTableId,
-    selectedTransactionTypeTableId,
+    selectedHireTransactionTypeTableId,
     transactionDate,
     notes,
     amount,
@@ -11,19 +11,19 @@ function HireTransactionJSONRecord({
 
     const createHireTransaction = async () => {
         console.log("hireTableId:", hireTableId);
-        console.log("selectedTransactionTypeTableId:", selectedTransactionTypeTableId);
+        console.log("selectedHireTransactionTypeTableId:", selectedHireTransactionTypeTableId);
         console.log("transactionDate:", transactionDate);
         console.log("notes:", notes);
-        console.log("Amount", amount)
+        console.log("amount", amount)
         
         const payload = {
             hireTableId: hireTableId,
-            selectedTransactionTypeTableId: selectedTransactionTypeTableId,
+            selectedHireTransactionTypeTableId: selectedHireTransactionTypeTableId,
             transactionDate: transactionDate,
             notes: notes,
             amount: amount
         };
-        console.log("Hello")
+        
         try {
 
             console.log("Sending payload:", payload);
@@ -45,6 +45,8 @@ function HireTransactionJSONRecord({
 
             if (onHireTransactionCreated) {
                 onHireTransactionCreated(data.HireTransactionTableId);
+                
+                
             }
 
         } catch (error) {
@@ -55,6 +57,7 @@ function HireTransactionJSONRecord({
     useEffect(() => {
         console.log("HireTransactionJSONRecord mounted");
         createHireTransaction();
+      
     }, []);
 
     return null;

@@ -54,12 +54,12 @@ export default function HireDetailsAccordion({ orderLineId }) {
                 value={selectedOrderLine}
                 onChange={e => setSelectedOrderLine(e.target.value)}
             />
-            
+          </div>
+          <div>  
             <HireStatusDropdown
               value={selectedStatus}
               onChange={event => setSelectedStatus(event.target.value)}
             />
-
           </div>
           <div>
             <label htmlFor="hireName">Hire name:</label>
@@ -98,7 +98,7 @@ export default function HireDetailsAccordion({ orderLineId }) {
             />
           </div>
           <div>
-                <NewHireTransactionAccordion hireTableId={hireTableId} />
+                {/*<NewHireTransactionAccordion hireTableId={hireTableId} />*/}
                 <AddHireTransactionAccordion/>
           </div>
           

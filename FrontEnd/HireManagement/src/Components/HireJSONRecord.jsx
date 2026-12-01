@@ -12,7 +12,7 @@ function HireJSONRecord({
         const payload = {
             selectedOrderLine: selectedOrderLine,
             selectedStatus: selectedStatus,
-            hireText: hireName,
+            hireName: hireName,
             hireDate: hireDate,
             plannedReturnDate: plannedReturnDate,
 

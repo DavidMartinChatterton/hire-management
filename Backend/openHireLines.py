@@ -14,8 +14,7 @@ def get_open_hire_Lines():
             """
             SELECT 
                 LINES.ORDERLINETABLEID,
-                ORDERS.ORDERNUM,
-                LINES.ORDERLINENAME,
+                RESOURCE.RESOURCEDESCRIPTION,
                 CUST.CUSTNAME
             FROM 
                 ORDERLINETABLE AS LINES
@@ -27,20 +26,17 @@ def get_open_hire_Lines():
                 CUSTTABLE AS CUST
             ON 
                 CUST.CUSTTABLEID = ORDERS.CUSTTABLEID
-            JOIN 
-                ORDERTYPETABLE AS ORDERTYPE
+            JOIN
+                RESOURCETABLE AS RESOURCE
             ON
-                ORDERTYPE.ORDERTYPETABLEID = LINES.ORDERTYPETABLEID
-            WHERE
-                ORDERTYPE.DESCRIPTION  = 'Hire'
+                RESOURCE.RESOURCETABLEID = LINES.RESOURCETABLEID
             """
         )
         # Property names must match the names used in React
         hire_order_list = [
             {"orderLineTableId": row[0], 
-             "orderNumber": row[1], 
-             "orderLineName": row[2], 
-             "custName": row[3]} 
+             "ResourceDescription": row[1],
+             "custName": row[2]} 
             for row in cursor.fetchall()
         ]
     finally:

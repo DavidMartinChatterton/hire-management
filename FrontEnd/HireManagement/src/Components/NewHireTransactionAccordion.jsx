@@ -10,8 +10,8 @@ export default function NewHireTransactionAccordion({ hireTableId }) {
     const [createTransaction, setCreateTransaction] = useState(false);
 
     console.log(
-    "selectedTransactionTypeTableId:",
-    selectedTransactionTypeTableId
+    "Hire tablr Id:",
+    hireTableId
     );
     return (
         <div>
@@ -27,7 +27,6 @@ export default function NewHireTransactionAccordion({ hireTableId }) {
                 <div>
                     
                     <div>
-                        <p>Add transaction to new hire</p>
                         <HireTransactionTypesDropdown
                             value={selectedTransactionTypeTableId}
                             onChange={e => setSelectedTransactionTypeTableId(e.target.value)}

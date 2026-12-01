@@ -17,7 +17,7 @@ def saveHireTransactionRecord():
     print("Received:", data)
 
     hireTableId = data.get("hireTableId")
-    hireTransactionTypeTableId = data.get("selectedTransactionTypeTableId")
+    SelectedHireTransactionTypeTableId = data.get("selectedHireTransactionTypeTableId")
     notes = data.get("notes")
     transactionDate = data.get("transactionDate")
     amount = data.get("amount")
@@ -42,13 +42,14 @@ def saveHireTransactionRecord():
             """,
             (
                 hireTableId,
-                hireTransactionTypeTableId,
+                SelectedHireTransactionTypeTableId,
                 transactionDate,
                 notes if notes else "",
                 amount
             )
         )
 
+        
         hireTransactionTableId = cursor.fetchone()[0]
 
         conn.commit()

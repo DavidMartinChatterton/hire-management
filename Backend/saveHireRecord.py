@@ -18,7 +18,7 @@ def save_hire_record():
 
     hireline_tableid = data.get("selectedOrderLine")
     hire_status = data.get("selectedStatus")
-    hire_text = data.get("hireText")
+    hire_text = data.get("hireName")
     hire_date = data.get("hireDate")
     planned_return_date = data.get("plannedReturnDate")
     #return_date = data.get("returnedDate")

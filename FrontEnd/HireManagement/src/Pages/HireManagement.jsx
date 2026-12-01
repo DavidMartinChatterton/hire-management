@@ -14,8 +14,8 @@ const [selectedHireLine, setSelectedHireLine] = useState("");
   
   return (
     <div>
-      <h1>Create new hire</h1>
-      <h4>Select an existing order line to create the hire record</h4>
+      <h1>Create Hire records</h1>
+      
    
     <HireDetailsAccordion orderLineId={selectedHireLine} />
       <br></br>

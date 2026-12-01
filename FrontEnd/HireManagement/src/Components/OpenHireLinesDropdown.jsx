@@ -43,7 +43,9 @@ function OpenHireLinesDropdown({ value, onChange, onRecordSelected }) {
                     key={hireLine.orderLineTableId}
                     value={hireLine.orderLineTableId}
                 >
-                    {hireLine.custName} - {hireLine.orderLineName}
+                     {/*{hireLine.orderLineName} - {hireLine.custName}*/}
+                     {hireLine.custName} || {hireLine.ResourceDescription}
+                     {/*{hireLine.orderLineName}*/}
                 </option>
             ))}
 

@@ -50,7 +50,7 @@ function OpenHireRecordsDropdown({ value, onChange, onRecordSelected }) {
                     key={hireRecord.hireTableId}
                     value={hireRecord.hireTableId}
                 >
-                    {hireRecord.hireText} - {hireRecord.status}
+                    {hireRecord.custName} | {hireRecord.resourceName}
                 </option>
             ))}
 

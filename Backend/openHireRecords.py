@@ -11,28 +11,48 @@ def getOpenHireRecords():
 
     try:
         cursor.execute(
-            """
-            SELECT 
-                HIRE.HIRETABLEID,
-                HIRE.HIRETEXT,
-                HIRE.HIREDATE,
-                STATUS.DESCRIPTION     
-            FROM 
-                HIRETABLE AS HIRE
-            JOIN
-                HIRESTATUSTABLE AS STATUS
-            ON
-                HIRE.HIRESTATUSTABLEID = STATUS.HIRESTATUSTABLEID          
-            WHERE
-                STATUS.DESCRIPTION  = 'Scheduled'
-            """
+        """
+        SELECT 
+            HIRE.HIRETABLEID,
+            HIRE.HIRETEXT,
+            HIRE.HIREDATE,
+            STATUS.DESCRIPTION  ,
+            CUST.CUSTNAME,
+            RESOURCE.RESOURCEDESCRIPTION
+        FROM 
+            HIRETABLE AS HIRE
+        JOIN
+            HIRESTATUSTABLE AS STATUS
+        ON
+            HIRE.HIRESTATUSTABLEID = STATUS.HIRESTATUSTABLEID
+        JOIN
+            ORDERLINETABLE AS LINES
+        ON
+            LINES.ORDERLINETABLEID = HIRE.ORDERLINETABLEID
+        JOIN
+            ORDERTABLE AS ORDERS 
+        ON
+            ORDERS.ORDERTABLEID = LINES.ORDERTABLEID
+        JOIN
+            CUSTTABLE AS CUST
+        ON
+            CUST.CUSTTABLEID = ORDERS.CUSTTABLEID
+        JOIN
+	        RESOURCETABLE AS RESOURCE
+        ON
+	        RESOURCE.RESOURCETABLEID = LINES.RESOURCETABLEID
+        WHERE
+            STATUS.DESCRIPTION  = 'Scheduled'
+        """
         )
         # Property names must match the names used in React
         openHireRecords = [
             {"hireTableId": row[0], 
              "hireText": row[1], 
              "hiredate": row[2], 
-             "status": row[3]} 
+             "status": row[3],
+             "custName": row[4],
+             "resourceName": row[5]} 
             for row in cursor.fetchall()
         ]
     finally:

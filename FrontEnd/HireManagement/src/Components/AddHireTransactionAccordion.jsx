@@ -1,14 +1,16 @@
 import { useState } from "react";
 import OpenHireRecordsDropdown from "./OpenHireRecordsDropdown";
 import HireTransactionTypesDropdown from "./HireTransactionTypesDropdown";
+import HireTransactionJSONRecord from "./HireTransactionJSONRecord";
 
 export default function AddHireTransactionAccordion() {
     const [isOpen, setIsOpen] = useState(false);
     const [hireTableId, setHireTableId] = useState("");
-    const [selectedTransactionTypeTableId, setSelectedTransactionTypeTableId] = useState("");
+    const [selectedHireTransactionTypeTableId, setSelectedHireTransactionTypeTableId] = useState("");
     const [transactionDate, setTransactionDate] = useState("");
     const [notes, setNotes] = useState("");
     const [amount, setAmount] = useState("");
+    const [createTransaction, setCreateTransaction] = useState(false);
     
     
     return (
@@ -23,18 +25,21 @@ export default function AddHireTransactionAccordion() {
 
             {isOpen && (
                 <div>
-                    <p>Add transaction to new selected hire</p> 
+                    <div>
                     <OpenHireRecordsDropdown
                         value={hireTableId}
                         onChange={e => setHireTableId( e.target.value)}
                         onRecordSelected={setHireTableId}
                     />
+                    </div>
+                    <div>
                     <HireTransactionTypesDropdown
-                        value={selectedTransactionTypeTableId}
-                        onChange={e => setSelectedTransactionTypeTableId( e.target.value)}
-                        onRecordSelected={setSelectedTransactionTypeTableId}
+                        value={selectedHireTransactionTypeTableId}
+                        onChange={e => setSelectedHireTransactionTypeTableId( e.target.value)}
+                        onRecordSelected={setSelectedHireTransactionTypeTableId}
                     
                     />
+                    </div>
                     <div>
                         <label htmlFor="transactionDate">Hire date:</label>
                         <input
@@ -69,7 +74,33 @@ export default function AddHireTransactionAccordion() {
                         onChange={(event) => setAmount(event.target.value)}
                         />
                     </div>
+                    
+                    <button
+                        type="button"
+                        onClick={() => {
+                            console.log("Create Transaction clicked");
+                            setCreateTransaction(true);
+                        }}
+                    >
+                        Create Transaction
+                    </button>
                 </div>
+            )}
+
+              {createTransaction && (
+                <HireTransactionJSONRecord
+                    hireTableId={hireTableId}
+                    selectedHireTransactionTypeTableId={selectedHireTransactionTypeTableId}
+                    transactionDate={transactionDate}
+                    notes={notes}
+                    amount={amount}
+                    onHireTransactionCreated={(id) => {
+                    console.log("Created:", id);
+                    setCreateTransaction(false);
+    }}
+
+                    
+                />
             )}
         </div>
     )
