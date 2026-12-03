@@ -1,10 +1,10 @@
 from flask import Blueprint, jsonify
 from db import get_connection
 
-# Populate order status lookup list
-openHireLines_bp = Blueprint("openHireLines", __name__)
+# Get transactions related to selected hire
+getHireTransactions_bp = Blueprint("getHireTransactions", __name__)
 
-@openHireLines_bp.route("/openHireLines", methods=["GET"])
+@getHireTransactions_bp.route("/getHireTransactions", methods=["GET"])
 def get_open_hire_Lines():
     conn = get_connection()
     cursor = conn.cursor()

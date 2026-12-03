@@ -10,6 +10,7 @@ from saveHireRecord import saveHireRecord_bp
 from openHireRecords import openHireRecords_bp
 from hireTransactionTypes import hireTransactionTypes_bp
 from saveHireTransactionRecord import saveHireTransactionRecord_bp
+from getHireTransactions import getHireTransactions_bp
 
                             
 
@@ -25,6 +26,7 @@ app.register_blueprint(saveHireRecord_bp);
 app.register_blueprint(openHireRecords_bp);
 app.register_blueprint(hireTransactionTypes_bp);
 app.register_blueprint(saveHireTransactionRecord_bp);
+app.register_blueprint(getHireTransactions_bp);
                        
 @app.route("/")
 def home():

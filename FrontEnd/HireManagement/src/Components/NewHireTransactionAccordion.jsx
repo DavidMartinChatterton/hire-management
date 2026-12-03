@@ -10,7 +10,7 @@ export default function NewHireTransactionAccordion({ hireTableId }) {
     const [createTransaction, setCreateTransaction] = useState(false);
 
     console.log(
-    "Hire tablr Id:",
+    "Hire table Id:",
     hireTableId
     );
     return (
