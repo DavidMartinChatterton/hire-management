@@ -1,11 +1,8 @@
 import { useState, useEffect } from "react";
-import OpenHireLinesDropdown from "./OpenHireLinesDropdown";
+import OpenHireRecordsDropdown from "./OpenOrderLineHireRecordsDropdown";
 import HireStatusDropdown from "./HireStatusDropdown";
 import HireJSONRecord from "./HireJSONRecord";
 import AddHireTransactionAccordion from "./AddHireTransactionAccordion";
-import NewHireTransactionAccordion from "./NewHireTransactionAccordion";
-
-
 
 export default function HireDetailsAccordion({ orderLineId }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,10 +13,13 @@ export default function HireDetailsAccordion({ orderLineId }) {
   const [selectedStatus, setSelectedStatus] = useState("");
   const [hireTableId, setHireTableId] = useState("")
 
-    console.log("HireDetailsAccordion hireTableId:", hireTableId);
-  
-  
+  /* Test only start */
+  useEffect(() => {
 
+    console.log("hireTableId changed:", hireTableId);
+
+}, [hireTableId]);
+/* Test only end
 
   /* Request order data from flask for dropdown */
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function HireDetailsAccordion({ orderLineId }) {
         .then(data => {
 
           setOrder(data);
-          
+
         });
     }
   }, [orderLineId]);
@@ -45,17 +45,18 @@ export default function HireDetailsAccordion({ orderLineId }) {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
       >
-        {isOpen ? "▼ Create hire record" : "► Create hire record"}
+        {isOpen ? "▼ Select Hire order" : "► Select hire Order"}
       </button>
-      {isOpen &&  (
+      {isOpen && (
         <div>
           <div>
-            <OpenHireLinesDropdown
-                value={selectedOrderLine}
-                onChange={e => setSelectedOrderLine(e.target.value)}
+            <OpenHireRecordsDropdown
+              value={selectedStatus}
+              onChange={(event) => setSelectedStatus(event.target.value)}
+              onRecordSelected={setHireTableId}
             />
           </div>
-          <div>  
+          <div>
             <HireStatusDropdown
               value={selectedStatus}
               onChange={event => setSelectedStatus(event.target.value)}
@@ -98,14 +99,14 @@ export default function HireDetailsAccordion({ orderLineId }) {
             />
           </div>
           <div>
-                {/*<NewHireTransactionAccordion hireTableId={hireTableId} />*/}
-                <AddHireTransactionAccordion/>
+            {/*<NewHireTransactionAccordion hireTableId={hireTableId} />*/}
+            <AddHireTransactionAccordion />
           </div>
-          
+
         </div>
       )}
-     
-    
+
+
       <HireJSONRecord
         selectedOrderLine={selectedOrderLine}
         selectedStatus={selectedStatus}
@@ -114,10 +115,10 @@ export default function HireDetailsAccordion({ orderLineId }) {
         plannedReturnDate={plannedReturnDate}
         onHireCreated={setHireTableId}
       />
-      
+
     </div>
 
   );
 }
-   
+
 

@@ -1,23 +1,51 @@
-<div className="HireTranactionsGrid">
-    <table className="HireTransactionsGrid">
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th>Transaction Type</th>
-                <th>Resource</th>
-                <th>Notes</th>
-            </tr>
-        </thead>
+import { useState, useEffect } from "react";
 
-        <tbody>
-            {transactions.map((transaction, index) => (
-                <tr key={index}>
-                    <td>{transaction.transactionDate}</td>
-                    <td>{transaction.transactionType}</td>
-                    <td>{transaction.resourceDescription}</td>
-                    <td>{transaction.notes}</td>
+function HireTransactionsGrid({hireTableId}) {
+
+    /* hireTransactions = container holding transaction rows */
+    const [hireTransactions, setHireTransactions] = useState([]);
+
+    useEffect(() => {
+
+        fetch("http://127.0.0.1:5000/getHireTransactions")
+            .then(response => response.json())
+            .then(data => {
+                 console.log("data =", data);
+    console.log("first row =", data.hireTransactions[0]);
+
+                setHireTransactions(data.hireTransactions || []);
+            })
+            .catch(error => {
+                console.error(error);
+            });
+
+    }, []);
+
+    return (
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Trans type</th>
+                    <th>Notes</th>
+                    <th>Trans date</th>
                 </tr>
-            ))}
-        </tbody>
-    </table>
-</div>
+            </thead>
+
+            <tbody>
+
+                {hireTransactions.map((transaction, index) => (
+                    <tr key={index}>
+                        <td>{transaction.transType}</td>
+                        <td>{transaction.notes}</td>
+                        <td>{transaction.transDate}</td>
+                    </tr>
+                ))}
+
+            </tbody>
+
+        </table>
+    );
+}
+
+export default HireTransactionsGrid;

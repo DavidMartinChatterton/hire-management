@@ -5,7 +5,7 @@ from db import get_connection
 getHireTransactions_bp = Blueprint("getHireTransactions", __name__)
 
 @getHireTransactions_bp.route("/getHireTransactions", methods=["GET"])
-def get_open_hire_Lines():
+def getHireTransactions():
     conn = get_connection()
     cursor = conn.cursor()
 
@@ -35,18 +35,20 @@ def get_open_hire_Lines():
                 HIRETRANSACTIONTYPETABLE AS TRANSTYPE
             ON
                 TRANSTYPE.HIRETRANSACTIONTYPETABLEID = TRANS.HIRETRANSACTIONTYPETABLEID
+            WHERE
+                TRANSTYPE.DESXRUPTION = 'Hire'
             """
         )
         # Property names must match the names used in React
-        hire_order_list = [
-            {"orderLineTableId": row[0], 
-             "orderNumber": row[1], 
-             "orderLineName": row[2], 
-             "custName": row[3]} 
+        hireTransactions = [
+            {"resource": row[0], 
+             "notes": row[1], 
+             "transDate": row[2].strftime("%d/%m/%Y"), 
+             "transType": row[3]} 
             for row in cursor.fetchall()
         ]
     finally:
         cursor.close()
         conn.close()
-    # Return order status list to React
-    return jsonify({"hireOrderList": hire_order_list})
+    # Return hire trans list to React
+    return jsonify({"hireTransactions": hireTransactions})

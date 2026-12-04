@@ -6,7 +6,7 @@
 import { useState, useEffect } from "react";
 function HireStatusDropdown({ value, onChange }) {
     // Stores the list returned from Flask
-    const [hireStatuses, setHireStatuses] = useState([]); /*hir status dropdoen prop */
+    const [hireStatuses, setHireStatuses] = useState([]); /*hire status dropdoen prop */
     const [selectedHireStatus, setSelectedHireStatus] = useState(null); /* Hire status prop */
     
     useEffect(() => {

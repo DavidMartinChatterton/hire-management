@@ -1,7 +1,8 @@
 import { useState } from "react";
-import OpenHireRecordsDropdown from "./OpenHireRecordsDropdown";
+import OpenHireRecordsDropdown from "./OpenOrderLineHireRecordsDropdown";
 import HireTransactionTypesDropdown from "./HireTransactionTypesDropdown";
 import HireTransactionJSONRecord from "./HireTransactionJSONRecord";
+import HireTransactionsGrid from "./HireTransactionsGrid";
 
 export default function AddHireTransactionAccordion() {
     const [isOpen, setIsOpen] = useState(false);
@@ -25,13 +26,6 @@ export default function AddHireTransactionAccordion() {
 
             {isOpen && (
                 <div>
-                    <div>
-                    <OpenHireRecordsDropdown
-                        value={hireTableId}
-                        onChange={e => setHireTableId( e.target.value)}
-                        onRecordSelected={setHireTableId}
-                    />
-                    </div>
                     <div>
                     <HireTransactionTypesDropdown
                         value={selectedHireTransactionTypeTableId}
@@ -74,6 +68,10 @@ export default function AddHireTransactionAccordion() {
                         onChange={(event) => setAmount(event.target.value)}
                         />
                     </div>
+                    <div>
+                        <HireTransactionsGrid/>
+                    </div>
+                   
                     
                     <button
                         type="button"
