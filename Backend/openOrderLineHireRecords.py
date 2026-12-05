@@ -20,10 +20,11 @@ def getOpenOrderLineHireRecords():
         END AS HIREEXISTS,
             HT.HIRETEXT,
             HT.HIREDATE,
+            HT.PLANNEDRETURNDATE,
             CT.CUSTNAME,
             RT.RESOURCEDESCRIPTION,
-            HS.DESCRIPTION AS STATUS,
-            HT.PLANNEDRETURNDATE
+            HS.DESCRIPTION AS STATUS
+          
         FROM 
             ORDERTABLE AS OT
         JOIN
@@ -60,11 +61,12 @@ def getOpenOrderLineHireRecords():
              "hireTableId":         row[1], 
              "hireExists":          row[2],
              "hireText":            row[3], 
-             "hireDate":            row[4], 
-             "custName":            row[5],
-             "resourceName":        row[6],
-             "hireStatus":          row[7],
-             "plannedReturnDat":    row[8]} 
+             "hireDate":            row[4],
+             "plannedReturnDate":   row[5],
+             "custName":            row[6],
+             "resourceName":        row[7],
+             "hireStatus":          row[8],
+            } 
             for row in cursor.fetchall()
         ]
     finally:

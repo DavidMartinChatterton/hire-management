@@ -1,7 +1,19 @@
 import { useState, useEffect } from "react";
 function OpenOrderLineHireRecordsDropdown({ value, onChange, onRecordSelected }) {
     const [openOrderLineHireRecords, setOpenHireRecords] = useState([]);
-    
+    const handleChange = (event) => {
+
+    const selectedId = event.target.value;
+
+    const selectedRecord = records.find(
+        r => r.orderLineTableId === selectedId
+    );
+
+    if (selectedRecord) {
+        onRecordSelected(selectedRecord);
+    }
+};
+
     useEffect(() => {
 
         fetch("http://127.0.0.1:5000/openOrderLineHireRecords")
@@ -17,7 +29,7 @@ function OpenOrderLineHireRecordsDropdown({ value, onChange, onRecordSelected })
             });
     }, []);
 
-    return (   
+    return (
         <select
             value={value}
             onChange={(e) => {
@@ -27,26 +39,32 @@ function OpenOrderLineHireRecordsDropdown({ value, onChange, onRecordSelected })
                         String(openOrderLinehireRecord.orderLineTableId) === String(e.target.value)
                 );
 
+                
                 onChange(e);
-
                 if (selectedRecord) {
-                    onRecordSelected(selectedRecord.orderLineTableId);
-}
+                    onRecordSelected(selectedRecord); 
+                
+                }
+                
+
+               
             }}      
         >
-            <option value="">
-                Select Hire Order
-            </option>
+    <option value="">
+        Select Hire Order
+    </option>
 
-            {openOrderLineHireRecords.map(openOrderLineHireRecord => (
-                <option
-                    key={openOrderLineHireRecord.orderLineTableId}
-                    value={openOrderLineHireRecord.orderLinehireTableId}
-                >
-                    {openOrderLineHireRecord.custName} | {openOrderLineHireRecord.resourceName}
-                </option>
-            ))}
-        </select>
+{
+    openOrderLineHireRecords.map(openOrderLineHireRecord => (
+        <option
+              key={openOrderLineHireRecord.orderLineTableId}
+            value={openOrderLineHireRecord.orderLineTableId}
+        >
+            {openOrderLineHireRecord.custName} | {openOrderLineHireRecord.resourceName}
+        </option>
+    ))
+}
+        </select >
          
     );
 }

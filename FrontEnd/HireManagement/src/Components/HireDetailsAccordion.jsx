@@ -12,15 +12,39 @@ export default function HireDetailsAccordion({ orderLineId }) {
   const [selectedOrderLine, setSelectedOrderLine] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
   const [hireTableId, setHireTableId] = useState("")
+  /* Handler for record prop from order line dropdown start --> */
 
-  /* Test only start */
-  useEffect(() => {
 
-    console.log("hireTableId changed:", hireTableId);
 
-}, [hireTableId]);
-/* Test only end
 
+  const handleRecordSelected = (record) => {
+    console.log("Hire Date:", record.hireDate);
+    console.log("Planned Return Date:", record.plannedReturnDate);
+    console.log(
+      new Date(record.plannedReturnDate)
+    );
+
+    setHireTableId(record.hireTableId || "");
+
+    setSelectedStatus(record.hireStatus || "");
+
+    setHireName(record.hireText || "");
+
+    setHireDate(
+      record.hireDate
+        ? new Date(record.hireDate).toISOString().split("T")[0]
+        : ""
+    );
+
+    setPlannedReturnDate(
+      record.plannedReturnDate
+        ? new Date(record.plannedReturnDate)
+          .toISOString()
+          .split("T")[0]
+        : ""
+    );
+  };
+  /* Handler for record prop from order line dropdown end <-- */
   /* Request order data from flask for dropdown */
   useEffect(() => {
     if (orderLineId) {
@@ -49,12 +73,17 @@ export default function HireDetailsAccordion({ orderLineId }) {
       </button>
       {isOpen && (
         <div>
+
           <div>
+
             <OpenHireRecordsDropdown
               value={selectedStatus}
               onChange={(event) => setSelectedStatus(event.target.value)}
-              onRecordSelected={setHireTableId}
+              onRecordSelected={handleRecordSelected}
             />
+          </div>
+          <div>
+            <h2>Hire details</h2>
           </div>
           <div>
             <HireStatusDropdown
@@ -97,6 +126,9 @@ export default function HireDetailsAccordion({ orderLineId }) {
               onChange={(event) => setPlannedReturnDate(event.target.value)}
               required
             />
+          </div>
+          <div>
+            <h2>Hire transactions</h2>
           </div>
           <div>
             {/*<NewHireTransactionAccordion hireTableId={hireTableId} />*/}
