@@ -1,18 +1,6 @@
 import { useState, useEffect } from "react";
 function OpenOrderLineHireRecordsDropdown({ value, onChange, onRecordSelected }) {
     const [openOrderLineHireRecords, setOpenHireRecords] = useState([]);
-    const handleChange = (event) => {
-
-    const selectedId = event.target.value;
-
-    const selectedRecord = records.find(
-        r => r.orderLineTableId === selectedId
-    );
-
-    if (selectedRecord) {
-        onRecordSelected(selectedRecord);
-    }
-};
 
     useEffect(() => {
 
@@ -44,10 +32,7 @@ function OpenOrderLineHireRecordsDropdown({ value, onChange, onRecordSelected })
                 if (selectedRecord) {
                     onRecordSelected(selectedRecord); 
                 
-                }
-                
-
-               
+                }  
             }}      
         >
     <option value="">
@@ -64,8 +49,7 @@ function OpenOrderLineHireRecordsDropdown({ value, onChange, onRecordSelected })
         </option>
     ))
 }
-        </select >
-         
+        </select >   
     );
 }
 export default OpenOrderLineHireRecordsDropdown;

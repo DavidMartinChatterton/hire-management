@@ -1,32 +1,26 @@
-import { useState, useEffect } from "react";
-import OpenHireRecordsDropdown from "./OpenOrderLineHireRecordsDropdown";
+import { useState } from "react";
+import OpenOrderLineHireRecordsDropdown from "./OpenOrderLineHireRecordsDropdown";
 import HireStatusDropdown from "./HireStatusDropdown";
-import HireJSONRecord from "./HireJSONRecord";
 import AddHireTransactionAccordion from "./AddHireTransactionAccordion";
+import { createHireRecord } from "./HireService";
 
-export default function HireDetailsAccordion({ orderLineId }) {
+
+export default function HireDetailsAccordion({
+  orderLineTableId,
+  onOrderLineTableIdChange
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [hireName, setHireName] = useState("");
   const [hireDate, setHireDate] = useState("");
   const [plannedReturnDate, setPlannedReturnDate] = useState("");
-  const [selectedOrderLine, setSelectedOrderLine] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
-  const [hireTableId, setHireTableId] = useState("")
-  /* Handler for record prop from order line dropdown start --> */
-
-
-
-
+  const [hireTableId, setHireTableId] = useState("");
+  const [dropdownRefreshKey, setDropdownRefreshKey] = useState(0);
   const handleRecordSelected = (record) => {
-    console.log("Hire Date:", record.hireDate);
-    console.log("Planned Return Date:", record.plannedReturnDate);
-    console.log(
-      new Date(record.plannedReturnDate)
-    );
-
     setHireTableId(record.hireTableId || "");
 
     setSelectedStatus(record.hireStatus || "");
+    onOrderLineTableIdChange(record.orderLineTableId || "");
 
     setHireName(record.hireText || "");
 
@@ -44,24 +38,29 @@ export default function HireDetailsAccordion({ orderLineId }) {
         : ""
     );
   };
-  /* Handler for record prop from order line dropdown end <-- */
-  /* Request order data from flask for dropdown */
-  useEffect(() => {
-    if (orderLineId) {
-      fetch(`http://127.0.0.1:5000/openHireRecord/${hireRecod}`)
+  /* call service start ---> */
+  const handleCreateHire = async () => {
+    const payload = {
+      orderLineTableId,
+      hireName,
+      hireDate,
+      plannedReturnDate,
+      hireStatusTableId: selectedStatus
+    };
 
+    try {
+      const data = await createHireRecord(payload);
 
-        .then(res => res.json())
-        .then(data => {
+      console.log("Success:", data);
 
-          setOrder(data);
+      setHireTableId(data.HireTableId);
 
-        });
+      setDropdownRefreshKey(prev => prev + 1);
+    } catch (error) {
+      console.error(error);
     }
-  }, [orderLineId]);
-
-
-  /* Request hire data from flask */
+  };
+  /* call service end <--- */
 
   return (
     <div>
@@ -75,10 +74,12 @@ export default function HireDetailsAccordion({ orderLineId }) {
         <div>
 
           <div>
-
-            <OpenHireRecordsDropdown
-              value={selectedStatus}
-              onChange={(event) => setSelectedStatus(event.target.value)}
+            <OpenOrderLineHireRecordsDropdown
+              key={dropdownRefreshKey}
+              value={orderLineTableId || ""}
+              onChange={(event) => {
+                onOrderLineTableIdChange(event.target.value);
+              }}
               onRecordSelected={handleRecordSelected}
             />
           </div>
@@ -128,29 +129,27 @@ export default function HireDetailsAccordion({ orderLineId }) {
             />
           </div>
           <div>
+            <button
+              onClick={handleCreateHire}
+              disabled={!!hireTableId}
+            >
+              Create Hire Header
+            </button>
+          </div>
+
+          <div>
             <h2>Hire transactions</h2>
           </div>
           <div>
             {/*<NewHireTransactionAccordion hireTableId={hireTableId} />*/}
-            <AddHireTransactionAccordion />
+            <AddHireTransactionAccordion hireTableId={hireTableId} />
           </div>
 
         </div>
       )}
-
-
-      <HireJSONRecord
-        selectedOrderLine={selectedOrderLine}
-        selectedStatus={selectedStatus}
-        hireName={hireName}
-        hireDate={hireDate}
-        plannedReturnDate={plannedReturnDate}
-        onHireCreated={setHireTableId}
-      />
-
     </div>
+  )
 
-  );
 }
 
 

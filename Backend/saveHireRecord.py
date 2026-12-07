@@ -16,42 +16,45 @@ def save_hire_record():
 
     print("Received:", data)
 
-    hireline_tableid = data.get("selectedOrderLine")
-    hire_status = data.get("selectedStatus")
+    hireline_tableid = data.get("orderLineTableId")
     hire_text = data.get("hireName")
     hire_date = data.get("hireDate")
     planned_return_date = data.get("plannedReturnDate")
-    #return_date = data.get("returnedDate")
+    hire_status = data.get("hireStatusTableId")
 
-    print("Order Line:", hireline_tableid)
-    print("Status:", hire_status)
-    print("Text:", hire_text)
+    print(
+        "VALUES:",
+        hireline_tableid,
+        hire_text,
+        hire_date,
+        planned_return_date,
+        hire_status
+    )
 
     conn = get_connection()
     cursor = conn.cursor()
-   
+
     try:
-        
+
         cursor.execute(
             """
             INSERT INTO HIRETABLE
             (
                 ORDERLINETABLEID,
-                HIRESTATUSTABLEID,
                 HIRETEXT,
                 HIREDATE,
-                PLANNEDRETURNDATE
-                
+                PLANNEDRETURNDATE,
+                HIRESTATUSTABLEID
             )
             VALUES (%s, %s, %s, %s, %s)
             RETURNING HIRETABLEID;
             """,
             (
                 hireline_tableid,
-                hire_status,
                 hire_text.strip() if hire_text else "",
                 hire_date,
-                planned_return_date
+                planned_return_date,
+                hire_status,
             )
         )
 
@@ -67,7 +70,6 @@ def save_hire_record():
     except Exception as e:
 
         conn.rollback()
-
         print("INSERT FAILED:", str(e))
 
         return jsonify({

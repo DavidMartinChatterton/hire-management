@@ -23,7 +23,7 @@ def getOpenOrderLineHireRecords():
             HT.PLANNEDRETURNDATE,
             CT.CUSTNAME,
             RT.RESOURCEDESCRIPTION,
-            HS.DESCRIPTION AS STATUS
+            HT.HIRESTATUSTABLEID 
           
         FROM 
             ORDERTABLE AS OT
@@ -46,7 +46,7 @@ def getOpenOrderLineHireRecords():
         LEFT OUTER JOIN
             HIRESTATUSTABLE AS HS
         ON
-        HS.HIRESTATUSTABLEID = HT.HIRESTATUSTABLEID
+            HS.HIRESTATUSTABLEID = HT.HIRESTATUSTABLEID
         WHERE	
         (
             HT.HIRETABLEID IS NULL
