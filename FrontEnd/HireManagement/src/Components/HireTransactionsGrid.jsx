@@ -1,17 +1,17 @@
 import { useState, useEffect } from "react";
 
-function HireTransactionsGrid({hireTableId}) {
-
+function HireTransactionsGrid({ hireTableId, refreshKey }) {
     /* hireTransactions = container holding transaction rows */
     const [hireTransactions, setHireTransactions] = useState([]);
+    
 
     useEffect(() => {
-
-        fetch("http://127.0.0.1:5000/getHireTransactions")
+        fetch(`http://127.0.0.1:5000/getHireTransactions?hireTableId=${hireTableId}`)
             .then(response => response.json())
             .then(data => {
                  console.log("data =", data);
     console.log("first row =", data.hireTransactions[0]);
+    console.log("refreshKey =", refreshKey);
 
                 setHireTransactions(data.hireTransactions || []);
             })
@@ -19,8 +19,7 @@ function HireTransactionsGrid({hireTableId}) {
                 console.error(error);
             });
 
-    }, []);
-
+    }, [hireTableId,refreshKey]);
     return (
         <table>
 

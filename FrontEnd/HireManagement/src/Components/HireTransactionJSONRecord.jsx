@@ -23,7 +23,7 @@ function HireTransactionJSONRecord({
             notes: notes,
             amount: amount
         };
-        
+        console.log(hireTableId)
         try {
 
             console.log("Sending payload:", payload);

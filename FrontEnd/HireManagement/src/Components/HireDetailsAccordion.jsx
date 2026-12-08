@@ -9,13 +9,16 @@ export default function HireDetailsAccordion({
   orderLineTableId,
   onOrderLineTableIdChange
 }) {
+ 
   const [isOpen, setIsOpen] = useState(false);
   const [hireName, setHireName] = useState("");
   const [hireDate, setHireDate] = useState("");
   const [plannedReturnDate, setPlannedReturnDate] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
   const [hireTableId, setHireTableId] = useState("");
+  const [transactionRefreshKey, setTransactionRefreshKey] = useState(0);
   const [dropdownRefreshKey, setDropdownRefreshKey] = useState(0);
+  
   const handleRecordSelected = (record) => {
     setHireTableId(record.hireTableId || "");
 
@@ -47,7 +50,6 @@ export default function HireDetailsAccordion({
       plannedReturnDate,
       hireStatusTableId: selectedStatus
     };
-
     try {
       const data = await createHireRecord(payload);
 
@@ -61,7 +63,7 @@ export default function HireDetailsAccordion({
     }
   };
   /* call service end <--- */
-
+  console.log(hireTableId);
   return (
     <div>
       <button
@@ -141,8 +143,12 @@ export default function HireDetailsAccordion({
             <h2>Hire transactions</h2>
           </div>
           <div>
-            {/*<NewHireTransactionAccordion hireTableId={hireTableId} />*/}
-            <AddHireTransactionAccordion hireTableId={hireTableId} />
+            <AddHireTransactionAccordion hireTableId={hireTableId}
+              transactionRefreshKey={transactionRefreshKey}
+              onHireTransactionCreated={() => {
+                console.log("Incrementing refresh key");
+                setTransactionRefreshKey(prev => prev + 1);
+              }} />
           </div>
 
         </div>

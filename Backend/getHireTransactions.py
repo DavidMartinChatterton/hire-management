@@ -1,14 +1,19 @@
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, request
 from db import get_connection
+
 
 # Get transactions related to selected hire
 getHireTransactions_bp = Blueprint("getHireTransactions", __name__)
 
 @getHireTransactions_bp.route("/getHireTransactions", methods=["GET"])
+
+
 def getHireTransactions():
     conn = get_connection()
     cursor = conn.cursor()
 
+    hire_table_id = request.args.get("hireTableId")
+    
     try:
         cursor.execute(
             """
@@ -36,8 +41,9 @@ def getHireTransactions():
             ON
                 TRANSTYPE.HIRETRANSACTIONTYPETABLEID = TRANS.HIRETRANSACTIONTYPETABLEID
             WHERE
-                TRANSTYPE.DESXRUPTION = 'Hire'
-            """
+                TRANS.HIRETABLEID = %s
+            """,
+            (hire_table_id,)
         )
         # Property names must match the names used in React
         hireTransactions = [
